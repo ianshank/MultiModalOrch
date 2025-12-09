@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimodal Orchestrator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>Orchestrator<span class="highlight">AI</span></h1>
+            </div>
+            <div class="status-badge" id="systemStatus">System Ready</div>
+        </header>
+
+        <main>
+            <section class="ingestion-panel">
+                <h2>Data Ingestion</h2>
+                <div class="ingest-cards">
+                    <div class="card ingest-card" id="textIngestCard">
+                        <h3>Text Input</h3>
+                        <textarea id="textContent" placeholder="Paste report, email, or raw text here..."></textarea>
+                        <div class="actions">
+                            <button class="btn btn-primary" onclick="ingestText()">Ingest Text</button>
+                        </div>
+                    </div>
+
+                    <div class="card ingest-card" id="imageIngestCard">
+                        <h3>Image Upload</h3>
+                        <div class="drop-zone" id="dropZone">
+                            <p>Drag & Drop or Click to Upload</p>
+                            <input type="file" id="fileInput" hidden accept="image/*">
+                        </div>
+                        <div id="filePreview"></div>
+                        <div class="actions">
+                            <button class="btn btn-primary" onclick="ingestImage()" id="uploadBtn" disabled>Upload
+                                Image</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="interaction-panel">
+                <div class="card chat-card">
+                    <div class="chat-header">
+                        <h2>Orchestrator Interaction</h2>
+                        <span class="subtitle">Reasoning across fused modalities</span>
+                    </div>
+                    <div class="chat-window" id="chatWindow">
+                        <div class="message system">
+                            <p>System initialized. Waiting for input...</p>
+                        </div>
+                    </div>
+                    <div class="input-area">
+                        <input type="text" id="queryInput" placeholder="Ask a question about your ingested data...">
+                        <button class="btn btn-accent" onclick="dispatchQuery()">Send</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

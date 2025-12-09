@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+pytest
+httpx
+pytest-asyncio
+google-generativeai
+openai
+pillow
+aiofiles
+playwright
+pytest-playwright
